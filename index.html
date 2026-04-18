@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Communication & Presentation Skills — Full Training Volume</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1a2744;--navy-light:#243360;--gold:#c8963e;--gold-light:#e8b45c;
+    --teal:#1d7a6e;--teal-light:#28a898;--coral:#c84b3c;--sky:#2d7dd2;
+    --bg:#f7f8fa;--white:#ffffff;--text:#1e2229;--muted:#5c6270;--border:#dde1ea;
+    --card-shadow:0 2px 12px rgba(26,39,68,0.09);
+    --accent-line:4px solid var(--gold);
+  }
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+  a{color:var(--sky);text-decoration:none}
+
+  /* ——— NAV ——— */
+  #sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--navy);overflow-y:auto;z-index:100;padding-bottom:2rem}
+  #sidebar .logo{padding:1.5rem 1.4rem 1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  #sidebar .logo h1{color:#fff;font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;line-height:1.4}
+  #sidebar .logo p{color:rgba(255,255,255,.5);font-size:11px;margin-top:4px}
+  #sidebar nav{padding:.5rem 0}
+  #sidebar nav .section-label{color:rgba(255,255,255,.35);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:.8rem 1.4rem .3rem}
+  #sidebar nav a{display:flex;align-items:center;gap:8px;padding:.45rem 1.4rem;color:rgba(255,255,255,.75);font-size:12.5px;border-left:3px solid transparent;transition:all .2s}
+  #sidebar nav a:hover,#sidebar nav a.active{color:#fff;background:rgba(255,255,255,.07);border-left-color:var(--gold)}
+  #sidebar nav a .num{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);font-size:10px;font-weight:700;border-radius:10px;padding:1px 6px;min-width:20px;text-align:center}
+
+  /* ——— MAIN ——— */
+  #main{margin-left:260px;min-height:100vh}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,var(--teal) 100%);color:#fff;padding:4rem 3.5rem 3rem}
+  .hero .badge{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:1rem}
+  .hero h1{font-size:2.4rem;font-weight:800;line-height:1.2;margin-bottom:.8rem}
+  .hero p{font-size:1.05rem;color:rgba(255,255,255,.8);max-width:620px;margin-bottom:1.5rem}
+  .hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem}
+  .hero-stats .stat{text-align:center}
+  .hero-stats .stat .n{font-size:2rem;font-weight:800;color:var(--gold-light)}
+  .hero-stats .stat .l{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px}
+
+  /* ——— CONTENT AREA ——— */
+  .content{padding:2.5rem 3.5rem}
+  .section-hero{background:var(--white);border-radius:12px;border-left:var(--accent-line);padding:1.5rem 2rem;margin-bottom:2rem;box-shadow:var(--card-shadow)}
+  .section-hero h2{font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:.3rem}
+  .section-hero p{color:var(--muted);font-size:.95rem}
+  .section-hero .meta{display:flex;gap:1rem;margin-top:.8rem;flex-wrap:wrap}
+  .section-hero .meta span{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted)}
+  .section-hero .meta span strong{color:var(--navy)}
+
+  /* ——— MODULE CARDS ——— */
+  .module{background:var(--white);border-radius:12px;border:1px solid var(--border);margin-bottom:1.5rem;overflow:hidden;box-shadow:var(--card-shadow)}
+  .module-header{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer;user-select:none}
+  .module-header .mod-num{background:var(--gold);color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:4px 10px;white-space:nowrap}
+  .module-header h3{color:#fff;font-size:1.05rem;font-weight:600;flex:1}
+  .module-header .toggle{color:rgba(255,255,255,.6);font-size:18px;transition:transform .3s}
+  .module-header.open .toggle{transform:rotate(180deg)}
+  .module-body{display:none;padding:0}
+  .module-body.open{display:block}
+
+  /* ——— LESSON SECTIONS ——— */
+  .lesson{padding:1.5rem 2rem;border-bottom:1px solid var(--border)}
+  .lesson:last-child{border-bottom:none}
+  .lesson h4{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+  .lesson h4::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+  .lesson p{color:var(--text);margin-bottom:.8rem;font-size:.93rem}
+  .lesson ul,
+  .lesson ol{padding-left:1.4rem;margin-bottom:.9rem}
+  .lesson li{margin-bottom:.4rem;font-size:.93rem;color:var(--text)}
+  .lesson li::marker{color:var(--gold)}
+
+  /* ——— FIGURE BOXES ——— */
+  .figure{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;margin:1.2rem 0;overflow:hidden}
+  .figure-title{background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;padding:7px 14px;text-transform:uppercase}
+  .figure-body{padding:1.2rem 1.5rem}
+
+  /* diagram blocks */
+  .diagram{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;padding:.5rem 0}
+  .d-box{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:.6rem 1rem;text-align:center;font-size:12.5px;font-weight:600;color:var(--navy);min-width:100px;flex:0 0 auto}
+  .d-box.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .d-box.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+  .d-box.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+  .d-box.sky{background:var(--sky);border-color:var(--sky);color:#fff}
+  .d-box.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .d-arrow{font-size:20px;color:var(--muted);align-self:center}
+
+  /* pyramid */
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:4px;padding:.5rem 0}
+  .pyr-row{display:flex;justify-content:center}
+  .pyr-block{text-align:center;font-size:12px;font-weight:700;color:#fff;padding:.45rem 1rem;border-radius:4px;white-space:nowrap}
+
+  /* grid diagrams */
+  .d-grid{display:grid;gap:.7rem}
+  .d-grid-2{grid-template-columns:1fr 1fr}
+  .d-grid-3{grid-template-columns:1fr 1fr 1fr}
+  .d-grid-4{grid-template-columns:1fr 1fr 1fr 1fr}
+  .d-cell{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:.8rem 1rem;font-size:12.5px}
+  .d-cell h5{font-size:12px;font-weight:700;margin-bottom:.3rem}
+  .d-cell.gold{border-color:var(--gold);border-top:3px solid var(--gold)}
+  .d-cell.teal{border-color:var(--teal);border-top:3px solid var(--teal)}
+  .d-cell.coral{border-color:var(--coral);border-top:3px solid var(--coral)}
+  .d-cell.sky{border-color:var(--sky);border-top:3px solid var(--sky)}
+  .d-cell.navy{border-color:var(--navy);border-top:3px solid var(--navy)}
+
+  /* percent bar */
+  .bar-row{display:flex;align-items:center;gap:.7rem;margin:.3rem 0}
+  .bar-label{font-size:12px;color:var(--muted);min-width:120px;text-align:right}
+  .bar-track{flex:1;background:var(--border);border-radius:4px;height:18px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width .5s}
+
+  /* circle model */
+  .circle-model{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;padding:.5rem 0}
+  .circle-item{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+  .circle{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
+  .circle-label{font-size:11px;font-weight:600;color:var(--muted);text-align:center;max-width:70px}
+
+  /* tip box */
+  .tip{background:#fffbf0;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:.8rem 1.1rem;margin:.8rem 0;font-size:.88rem;color:#5a4a00}
+  .tip strong{color:var(--gold);font-weight:700}
+
+  /* do/dont table */
+  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8rem 0}
+  .do-box,.dont-box{border-radius:8px;padding:.8rem 1rem;font-size:.86rem}
+  .do-box{background:#f0faf4;border:1.5px solid #7ec8a0}
+  .do-box h5{color:#1a6e40;font-size:12px;font-weight:700;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+  .dont-box{background:#fff4f4;border:1.5px solid #e8a0a0}
+  .dont-box h5{color:#8e1a1a;font-size:12px;font-weight:700;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+
+  /* key concept */
+  .key-concept{background:var(--navy);color:#fff;border-radius:10px;padding:1rem 1.4rem;margin:.8rem 0;font-size:.9rem}
+  .key-concept strong{color:var(--gold-light)}
+
+  /* quote */
+  .quote{border-left:4px solid var(--teal-light);padding:.6rem 1.2rem;margin:.8rem 0;font-style:italic;color:var(--muted);font-size:.92rem}
+  .quote cite{display:block;font-style:normal;font-size:.82rem;color:var(--teal);margin-top:.3rem;font-weight:600}
+
+  /* table */
+  .data-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.8rem 0}
+  .data-table th{background:var(--navy);color:#fff;padding:.5rem .9rem;text-align:left;font-size:.8rem;font-weight:700}
+  .data-table td{padding:.5rem .9rem;border-bottom:1px solid var(--border)}
+  .data-table tr:nth-child(even) td{background:var(--bg)}
+
+  /* progress indicator */
+  .progress-steps{display:flex;align-items:flex-start;gap:0;margin:.8rem 0;overflow-x:auto}
+  .ps-step{flex:1;min-width:90px;text-align:center;position:relative}
+  .ps-step::after{content:'';position:absolute;top:20px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
+  .ps-step:last-child::after{display:none}
+  .ps-num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;margin:0 auto 6px;position:relative;z-index:1}
+  .ps-label{font-size:11px;color:var(--muted);font-weight:600;line-height:1.3}
+
+  /* highlight stats */
+  .stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:.8rem 0}
+  .stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:.9rem 1rem;text-align:center}
+  .stat-card .sc-num{font-size:1.6rem;font-weight:800;color:var(--navy)}
+  .stat-card .sc-label{font-size:11px;color:var(--muted);margin-top:2px}
+  .stat-card.gold .sc-num{color:var(--gold)}
+  .stat-card.teal .sc-num{color:var(--teal)}
+  .stat-card.coral .sc-num{color:var(--coral)}
+
+  /* section divider */
+  .sec-divider{border:none;border-top:2px dashed var(--border);margin:1.5rem 0}
+
+  /* back-to-top */
+  #totop{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:center;z-index:200}
+  #totop:hover{background:var(--gold)}
+
+  @media(max-width:900px){
+    #sidebar{display:none}
+    #main{margin-left:0}
+    .content{padding:1.5rem}
+    .hero{padding:2rem 1.5rem}
+    .d-grid-3,.d-grid-4{grid-template-columns:1fr 1fr}
+    .do-dont{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="logo">
+    <h1>Communication &amp; Presentation Skills</h1>
+    <p>Full Training Volume</p>
+  </div>
+  <nav>
+    <div class="section-label">Overview</div>
+    <a href="#overview"><span class="num">★</span> Introduction</a>
+
+    <div class="section-label">Section A — Foundations</div>
+    <a href="#mod1"><span class="num">1</span> Nature of Communication</a>
+    <a href="#mod2"><span class="num">2</span> Communication Models</a>
+    <a href="#mod3"><span class="num">3</span> Barriers &amp; Breakdown</a>
+    <a href="#mod4"><span class="num">4</span> Types of Communication</a>
+
+    <div class="section-label">Section B — Verbal Skills</div>
+    <a href="#mod5"><span class="num">5</span> Language &amp; Clarity</a>
+    <a href="#mod6"><span class="num">6</span> Voice &amp; Delivery</a>
+    <a href="#mod7"><span class="num">7</span> Listening Skills</a>
+    <a href="#mod8"><span class="num">8</span> Questioning Techniques</a>
+
+    <div class="section-label">Section C — Non-Verbal</div>
+    <a href="#mod9"><span class="num">9</span> Body Language</a>
+    <a href="#mod10"><span class="num">10</span> Proxemics &amp; Space</a>
+    <a href="#mod11"><span class="num">11</span> Facial &amp; Eye Contact</a>
+
+    <div class="section-label">Section D — Written</div>
+    <a href="#mod12"><span class="num">12</span> Written Communication</a>
+    <a href="#mod13"><span class="num">13</span> Email &amp; Digital Writing</a>
+    <a href="#mod14"><span class="num">14</span> Reports &amp; Documentation</a>
+
+    <div class="section-label">Section E — Presentation Skills</div>
+    <a href="#mod15"><span class="num">15</span> Presentation Planning</a>
+    <a href="#mod16"><span class="num">16</span> Structure &amp; Storytelling</a>
+    <a href="#mod17"><span class="num">17</span> Visual Aids &amp; Slides</a>
+    <a href="#mod18"><span class="num">18</span> Stage Presence</a>
+    <a href="#mod19"><span class="num">19</span> Handling Q&amp;A</a>
+    <a href="#mod20"><span class="num">20</span> Virtual Presentations</a>
+
+    <div class="section-label">Section F — Interpersonal</div>
+    <a href="#mod21"><span class="num">21</span> Assertive Communication</a>
+    <a href="#mod22"><span class="num">22</span> Conflict &amp; Difficult Conversations</a>
+    <a href="#mod23"><span class="num">23</span> Persuasion &amp; Influence</a>
+    <a href="#mod24"><span class="num">24</span> Intercultural Communication</a>
+
+    <div class="section-label">Section G — Professional</div>
+    <a href="#mod25"><span class="num">25</span> Meeting Skills</a>
+    <a href="#mod26"><span class="num">26</span> Feedback &amp; Coaching Conversations</a>
+    <a href="#mod27"><span class="num">27</span> Emotional Intelligence</a>
+    <a href="#mod28"><span class="num">28</span> Public Speaking Mastery</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- HERO -->
+<div class="hero" id="overview">
+  <div class="badge">Full Training Volume</div>
+  <h1>Communication &amp; Presentation Skills</h1>
+  <p>A comprehensive, descriptive training manual covering all aspects of communication skills — from foundational theory to advanced presentation mastery — with models, frameworks, diagrams, and practical techniques.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="n">28</div><div class="l">Modules</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">Sections</div></div>
+    <div class="stat"><div class="n">100+</div><div class="l">Techniques</div></div>
+    <div class="stat"><div class="n">40+</div><div class="l">Diagrams &amp; Figures</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════
+     SECTION A — FOUNDATIONS
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secA">
+  <h2>Section A — Foundations of Communication</h2>
+  <p>Understanding what communication is, how it works, why it breaks down, and the many forms it takes. This section establishes the conceptual bedrock for all subsequent modules.</p>
+  <div class="meta">
+    <span><strong>4</strong> Modules</span>
+    <span><strong>Beginner</strong> Level</span>
+    <span>Pre-requisite for all sections</span>
+  </div>
+</div>
+
+<!-- MODULE 1 -->
+<div class="module" id="mod1">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 1</span>
+    <h3>Nature &amp; Definition of Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>What Is Communication?</h4>
+      <p>Communication is the process of transmitting information, ideas, feelings, and meaning between two or more parties through a shared system of signs, symbols, or behaviour. It is not merely the act of speaking or writing — it encompasses the complete loop from sender to receiver and back.</p>
+      <div class="key-concept"><strong>Definition:</strong> Communication is the <strong>purposeful exchange of information</strong> between a sender and receiver, resulting in a shared or partially shared understanding.</div>
+      <p>The Latin root <em>communicare</em> means "to share" or "to make common." This etymology reveals the essence: communication succeeds only when meaning is genuinely shared, not just transmitted.</p>
+
+      <div class="figure">
+        <div class="figure-title">Figure 1.1 — The Basic Communication Loop</div>
+        <div class="figure-body">
+          <div class="diagram">
+            <div class="d-box navy">Sender<br/><small>Encodes idea</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box gold">Message<br/><small>Verbal / Non-verbal</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box teal">Channel<br/><small>Medium</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box sky">Receiver<br/><small>Decodes meaning</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box coral">Feedback<br/><small>Response loop</small></div>
+          </div>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:.5rem">Communication is complete only when feedback confirms shared understanding</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Purposes of Communication</h4>
+      <p>Communication serves multiple simultaneous purposes in human society and professional life. Understanding the purpose of a given communication helps choose the right approach, channel, and style.</p>
+      <div class="d-grid d-grid-3" style="margin:.6rem 0">
+        <div class="d-cell gold"><h5>Inform</h5>Share facts, data, and knowledge with others</div>
+        <div class="d-cell teal"><h5>Persuade</h5>Influence attitudes, beliefs, and decisions</div>
+        <div class="d-cell sky"><h5>Instruct</h5>Guide others to perform tasks or actions</div>
+        <div class="d-cell coral"><h5>Motivate</h5>Inspire effort, energy, and commitment</div>
+        <div class="d-cell navy"><h5>Build Relationships</h5>Create trust, rapport, and connection</div>
+        <div class="d-cell"><h5>Express Emotion</h5>Convey feelings and empathy</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Characteristics of Effective Communication</h4>
+      <p>Effective communication is not accidental. It is intentional, clear, and adapted to its audience and context. The 7 Cs of Communication is a widely used framework:</p>
+      <div class="figure">
+        <div class="figure-title">Figure 1.2 — The 7 Cs of Effective Communication</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold"><h5>Clear</h5>Unambiguous language; one idea per message</div>
+            <div class="d-cell teal"><h5>Concise</h5>No padding; every word earns its place</div>
+            <div class="d-cell sky"><h5>Concrete</h5>Specific facts, examples, and evidence</div>
+            <div class="d-cell coral"><h5>Correct</h5>Accurate content; proper grammar</div>
+            <div class="d-cell navy"><h5>Coherent</h5>Logical flow and consistency</div>
+            <div class="d-cell gold"><h5>Complete</h5>All necessary information included</div>
+            <div class="d-cell teal"><h5>Courteous</h5>Respectful and considerate tone</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip"><strong>Trainer's Tip:</strong> Ask participants to evaluate a sample email against each of the 7 Cs — this exercise builds critical communication analysis skills rapidly.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="module" id="mod2">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 2</span>
+    <h3>Communication Models &amp; Theories</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Shannon–Weaver Linear Model (1949)</h4>
+      <p>Originally developed for telephone transmission, this model describes communication as a one-way, linear process. While limited, it introduced the concept of "noise" as a disruptor of messages and remains the foundational model taught in all communication training.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 2.1 — Shannon–Weaver Transmission Model</div>
+        <div class="figure-body">
+          <div class="diagram">
+            <div class="d-box navy">Information Source</div>
+            <div class="d-arrow">→</div>
+            <div class="d-box gold">Transmitter<br/><small>(Encoder)</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box sky">Signal<br/>Channel</div>
+            <div class="d-arrow">→</div>
+            <div class="d-box teal">Receiver<br/><small>(Decoder)</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box coral">Destination</div>
+          </div>
+          <div style="margin-top:.8rem;text-align:center">
+            <div class="d-box coral" style="display:inline-block;font-size:11px">⚡ NOISE (interference at any point)</div>
+          </div>
+        </div>
+      </div>
+      <p><strong>Limitation:</strong> This model treats communication as a one-way act with no feedback mechanism, which is inadequate for most real-world communication contexts.</p>
+    </div>
+
+    <div class="lesson">
+      <h4>Schramm's Interactive Model (1954)</h4>
+      <p>Wilbur Schramm introduced the concept of a <em>feedback loop</em>, recognising that sender and receiver alternate roles in an ongoing dialogue. He also introduced the "field of experience" — the idea that shared background, culture, and knowledge between communicators affect understanding.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 2.2 — Schramm's Interactive Model</div>
+        <div class="figure-body">
+          <div class="diagram" style="flex-direction:column;gap:1rem">
+            <div style="display:flex;align-items:center;gap:.8rem;width:100%;justify-content:center">
+              <div class="d-box navy" style="min-width:130px">Encoder / Sender<br/><small>Encodes → Sends</small></div>
+              <div style="flex:1;border-top:2px solid var(--gold);position:relative">
+                <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--gold);background:var(--bg);padding:0 6px">MESSAGE</span>
+              </div>
+              <div class="d-box teal" style="min-width:130px">Decoder / Receiver<br/><small>Receives → Decodes</small></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.8rem;width:100%;justify-content:center">
+              <div class="d-box navy" style="min-width:130px">Field of Experience A</div>
+              <div style="flex:1;border-top:2px dashed var(--coral);position:relative">
+                <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--coral);background:var(--bg);padding:0 6px">FEEDBACK</span>
+              </div>
+              <div class="d-box teal" style="min-width:130px">Field of Experience B</div>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:.5rem;text-align:center">Where fields of experience overlap = shared understanding is greatest</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Berlo's SMCR Model (1960)</h4>
+      <p>David Berlo's Source–Message–Channel–Receiver model emphasised that the effectiveness of communication depends not just on the message but on the <em>characteristics</em> of each component.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 2.3 — Berlo's SMCR Model</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold">
+              <h5>S — Source</h5>
+              <ul style="font-size:11px;padding-left:1rem">
+                <li>Communication skills</li>
+                <li>Attitudes &amp; values</li>
+                <li>Knowledge level</li>
+                <li>Social/cultural system</li>
+              </ul>
+            </div>
+            <div class="d-cell teal">
+              <h5>M — Message</h5>
+              <ul style="font-size:11px;padding-left:1rem">
+                <li>Content &amp; substance</li>
+                <li>Elements (words/images)</li>
+                <li>Treatment (structure)</li>
+                <li>Code (language)</li>
+              </ul>
+            </div>
+            <div class="d-cell sky">
+              <h5>C — Channel</h5>
+              <ul style="font-size:11px;padding-left:1rem">
+                <li>Seeing (visual)</li>
+                <li>Hearing (auditory)</li>
+                <li>Touching (tactile)</li>
+                <li>Smelling / Tasting</li>
+              </ul>
+            </div>
+            <div class="d-cell coral">
+              <h5>R — Receiver</h5>
+              <ul style="font-size:11px;padding-left:1rem">
+                <li>Communication skills</li>
+                <li>Attitudes &amp; values</li>
+                <li>Knowledge level</li>
+                <li>Social/cultural system</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Transactional Model (Barnlund, 1970)</h4>
+      <p>The most sophisticated and realistic model, the transactional model views communication as a <em>simultaneous, dynamic, ongoing process</em> where both parties send and receive messages at the same time, each shaped by personal, social, and cultural contexts.</p>
+      <div class="key-concept"><strong>Key Insight:</strong> In real conversations, you are always simultaneously encoding AND decoding. You read the other person's nods and expressions even as you speak. Communication is not sequential — it is simultaneous and co-created.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="module" id="mod3">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 3</span>
+    <h3>Barriers to Communication &amp; Breakdown</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Understanding Communication Barriers</h4>
+      <p>A communication barrier is any factor that distorts, prevents, or reduces the effectiveness of communication between parties. Barriers can exist at every stage of the communication process — during encoding, transmission, reception, or decoding.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 3.1 — Six Major Categories of Communication Barriers</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-3">
+            <div class="d-cell gold"><h5>Physical Barriers</h5>Distance, noise, poor infrastructure, closed doors, poor lighting</div>
+            <div class="d-cell teal"><h5>Semantic Barriers</h5>Jargon, technical language, ambiguity, multiple meanings, poor vocabulary</div>
+            <div class="d-cell sky"><h5>Psychological Barriers</h5>Perception differences, assumptions, fear, prejudice, emotional state</div>
+            <div class="d-cell coral"><h5>Cultural Barriers</h5>Different values, customs, communication norms, directness vs. indirectness</div>
+            <div class="d-cell navy"><h5>Organisational Barriers</h5>Hierarchical filtering, information overload, poor communication policy</div>
+            <div class="d-cell"><h5>Physiological Barriers</h5>Hearing loss, speech disorders, fatigue, poor health affecting concentration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The GIGO Principle in Communication</h4>
+      <p>Borrowed from computing, GIGO — "Garbage In, Garbage Out" — applies powerfully to communication. If the input (message construction, assumptions, attitude) is poor, the output (understanding, response, action) will also be poor regardless of how sophisticated the channel or receiver is.</p>
+      <div class="tip"><strong>Key Learning:</strong> The responsibility for clarity lies primarily with the sender. You cannot blame the receiver for not understanding a poorly constructed message.</div>
+    </div>
+
+    <div class="lesson">
+      <h4>How to Overcome Barriers — Practical Strategies</h4>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tr><th>Barrier Type</th><th>Strategy</th><th>Example Action</th></tr>
+          <tr><td>Physical</td><td>Improve the environment</td><td>Move to quieter room, use better equipment</td></tr>
+          <tr><td>Semantic</td><td>Simplify language</td><td>Define technical terms, use analogies</td></tr>
+          <tr><td>Psychological</td><td>Build rapport first</td><td>Active listening, acknowledge emotions</td></tr>
+          <tr><td>Cultural</td><td>Research and adapt</td><td>Learn cultural norms, use neutral language</td></tr>
+          <tr><td>Organisational</td><td>Flatten communication channels</td><td>Open-door policies, skip-level meetings</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="module" id="mod4">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 4</span>
+    <h3>Types &amp; Forms of Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Primary Classification of Communication Types</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 4.1 — Communication Types Tree</div>
+        <div class="figure-body">
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="d-box navy" style="text-align:center;padding:1rem">COMMUNICATION</div>
+            <div class="d-grid d-grid-3" style="gap:.5rem">
+              <div class="d-cell gold"><h5>Verbal</h5>Spoken + Written words and language</div>
+              <div class="d-cell teal"><h5>Non-Verbal</h5>Body language, gestures, expressions</div>
+              <div class="d-cell sky"><h5>Visual</h5>Images, diagrams, infographics</div>
+            </div>
+            <div class="d-grid d-grid-3" style="gap:.5rem">
+              <div class="d-cell" style="border-top:3px solid var(--gold)"><h5>Sub-types</h5>Oral, Written</div>
+              <div class="d-cell" style="border-top:3px solid var(--teal)"><h5>Sub-types</h5>Kinesics, Proxemics, Haptics, Paralanguage</div>
+              <div class="d-cell" style="border-top:3px solid var(--sky)"><h5>Sub-types</h5>Charts, Video, Icons, Design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Formal vs. Informal Communication</h4>
+      <div class="do-dont">
+        <div class="do-box">
+          <h5>Formal Communication</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Follows official channels and hierarchy</li>
+            <li>Documented and recorded</li>
+            <li>Examples: reports, memos, official emails, board presentations</li>
+            <li>Precise, structured language</li>
+            <li>Slower but more reliable</li>
+          </ul>
+        </div>
+        <div class="dont-box" style="background:#f0f7ff;border-color:#90b8e0">
+          <h5 style="color:#1a3c6e">Informal Communication</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Travels through social networks ("the grapevine")</li>
+            <li>Unstructured and undocumented</li>
+            <li>Examples: hallway conversations, WhatsApp groups</li>
+            <li>Casual language, often rumour-based</li>
+            <li>Fast but less reliable</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip"><strong>Trainer's Note:</strong> Informal communication (the grapevine) carries up to 70% of organisational information. Leaders must feed accurate information into formal channels to prevent rumour-driven grapevines from causing confusion.</div>
+    </div>
+
+    <div class="lesson">
+      <h4>Directional Flow of Communication in Organisations</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 4.2 — Communication Flow Directions</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold"><h5>Downward ↓</h5>From management to staff. Directives, policy, feedback on performance</div>
+            <div class="d-cell teal"><h5>Upward ↑</h5>From staff to management. Reports, requests, feedback, suggestions</div>
+            <div class="d-cell sky"><h5>Horizontal ↔</h5>Between peers/departments. Coordination, collaboration, problem-solving</div>
+            <div class="d-cell coral"><h5>Diagonal ↗</h5>Across levels and departments. Cross-functional projects, matrix teams</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION B — VERBAL SKILLS
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secB" style="border-left-color:var(--teal)">
+  <h2>Section B — Verbal Communication Skills</h2>
+  <p>Developing mastery of spoken and linguistic expression — choosing the right words, using your voice effectively, listening deeply, and asking powerful questions.</p>
+  <div class="meta">
+    <span><strong>4</strong> Modules</span><span><strong>Intermediate</strong> Level</span>
+  </div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="module" id="mod5">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 5</span>
+    <h3>Language, Clarity &amp; Word Choice</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Power and Precision of Language</h4>
+      <p>Words are the primary tools of communication, yet they are remarkably imprecise. Each word carries denotative meaning (dictionary definition) and connotative meaning (emotional associations). Skilled communicators choose words that precisely convey the intended denotation while managing connotation carefully.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 5.1 — Denotation vs. Connotation</div>
+        <div class="figure-body">
+          <table class="data-table">
+            <tr><th>Word</th><th>Denotation</th><th>Connotation (varies)</th><th>Better alternative (in professional context)</th></tr>
+            <tr><td>"Cheap"</td><td>Low cost</td><td>Inferior quality</td><td>"Cost-effective" / "affordable"</td></tr>
+            <tr><td>"Problem"</td><td>Difficulty</td><td>Failure / blame</td><td>"Challenge" / "opportunity"</td></tr>
+            <tr><td>"Old"</td><td>Senior in age</td><td>Outdated / weak</td><td>"Experienced" / "seasoned"</td></tr>
+            <tr><td>"Fired"</td><td>Employment ended</td><td>Shame / failure</td><td>"Separated" / "let go"</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Plain Language Principles</h4>
+      <p>Plain language is communication that the intended audience can understand on a single reading. It does not mean "dumbing down" — it means respecting the reader's time and removing unnecessary complexity.</p>
+      <ul>
+        <li>Use active voice: <em>"The team completed the project"</em> not <em>"The project was completed by the team"</em></li>
+        <li>Use short sentences (average 15–20 words)</li>
+        <li>Prefer concrete nouns and strong verbs over abstract language</li>
+        <li>Eliminate redundancy: not "end result" (result already implies end)</li>
+        <li>Avoid jargon with non-specialist audiences; define it when unavoidable</li>
+        <li>Use "you" and "we" to create connection</li>
+      </ul>
+      <div class="tip"><strong>Exercise:</strong> Rewrite "It is recommended that consideration be given to the implementation of a new strategy" → "We recommend implementing a new strategy." Same meaning, half the words, twice the impact.</div>
+    </div>
+
+    <div class="lesson">
+      <h4>Adapting Language to Your Audience</h4>
+      <p>Audience analysis is a critical communication skill. Before speaking or writing, effective communicators assess their audience along several dimensions:</p>
+      <div class="d-grid d-grid-3" style="margin:.6rem 0">
+        <div class="d-cell gold"><h5>Knowledge Level</h5>Expert, informed, or general public? Calibrate technical depth accordingly</div>
+        <div class="d-cell teal"><h5>Role &amp; Interest</h5>What does this audience care about? What is their stake?</div>
+        <div class="d-cell sky"><h5>Cultural Background</h5>Different cultures interpret directness, formality, and hierarchy differently</div>
+        <div class="d-cell coral"><h5>Emotional State</h5>Anxious, resistant, enthusiastic? Tone must match the emotional climate</div>
+        <div class="d-cell navy"><h5>Communication Preferences</h5>Do they prefer data, stories, visuals, or action plans?</div>
+        <div class="d-cell"><h5>Decision-Making Power</h5>Are they decision-makers, influencers, or implementers?</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="module" id="mod6">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 6</span>
+    <h3>Voice, Tone &amp; Delivery</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Mehrabian 7–38–55 Rule</h4>
+      <p>Albert Mehrabian's famous research on emotional communication found that the impact of a spoken message (in emotional contexts) is distributed as follows:</p>
+      <div class="figure">
+        <div class="figure-title">Figure 6.1 — Components of Message Impact (Mehrabian)</div>
+        <div class="figure-body">
+          <div class="bar-row"><div class="bar-label">Words (content)</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--coral)">7%</div></div></div>
+          <div class="bar-row"><div class="bar-label">Voice quality (tone)</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--gold)">38%</div></div></div>
+          <div class="bar-row"><div class="bar-label">Body language</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--teal)">55%</div></div></div>
+          <p style="font-size:11px;color:var(--muted);margin-top:.5rem">Note: This rule applies specifically to emotional/attitudinal communication — "how we feel about what we say." Content remains paramount for information-delivery contexts.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The VAPER Elements of Vocal Delivery</h4>
+      <p>Voice is a powerful communication instrument. Mastering the following vocal elements transforms average speakers into compelling communicators:</p>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>V — Volume</h5>Loud enough for the room; vary for emphasis. Don't trail off at sentence ends</div>
+        <div class="d-cell teal"><h5>A — Articulation</h5>Clear enunciation of each syllable; don't swallow endings</div>
+        <div class="d-cell sky"><h5>P — Pace</h5>120–160 wpm for normal speech; slow for emphasis, fast for energy</div>
+        <div class="d-cell coral"><h5>E — Emphasis</h5>Stress key words; varied stress changes meaning dramatically</div>
+        <div class="d-cell navy"><h5>R — Register (Pitch)</h5>Vary pitch to avoid monotone; lower pitch generally conveys authority</div>
+      </div>
+      <div class="tip"><strong>The Power of Silence:</strong> A deliberate pause before a key point signals its importance and gives the audience time to absorb it. Most new speakers fear silence — experienced communicators weaponise it.</div>
+    </div>
+
+    <div class="lesson">
+      <h4>Paralanguage — Beyond the Words</h4>
+      <p>Paralanguage refers to the non-verbal elements of spoken communication: the <em>how</em> of speech beyond the <em>what</em>. It includes:</p>
+      <ul>
+        <li><strong>Vocalics:</strong> pitch, tone, volume, rhythm, and speaking rate</li>
+        <li><strong>Vocal qualifiers:</strong> stretching a word ("reaaally") or saying it sharply ("Now!")</li>
+        <li><strong>Vocal segregates:</strong> "um," "uh," "er" — fillers that signal processing time</li>
+        <li><strong>Laughter, sighs, gasps:</strong> convey emotional state</li>
+        <li><strong>Silence:</strong> powerful when intentional; uncomfortable when accidental</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="module" id="mod7">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 7</span>
+    <h3>Listening Skills — Active, Empathic &amp; Critical</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Why Listening Is a Skill, Not a Reflex</h4>
+      <p>We spend approximately 45% of our communication time listening, yet most of us retain only 25–50% of what we hear. True listening is a deliberate, mentally active process. It requires effort, focus, and practice — it is not simply the absence of speaking.</p>
+      <div class="stat-cards">
+        <div class="stat-card gold"><div class="sc-num">45%</div><div class="sc-label">Time spent listening</div></div>
+        <div class="stat-card coral"><div class="sc-num">25%</div><div class="sc-label">Average retention rate</div></div>
+        <div class="stat-card teal"><div class="sc-num">125</div><div class="sc-label">Words/min we speak</div></div>
+        <div class="stat-card"><div class="sc-num">400</div><div class="sc-label">Words/min mind processes</div></div>
+      </div>
+      <p style="margin-top:.7rem">The gap between speaking speed (125 wpm) and thinking speed (400 wpm) is why minds wander — effective listeners use that mental bandwidth to process, analyse, and prepare a response.</p>
+    </div>
+
+    <div class="lesson">
+      <h4>The Five Levels of Listening (Covey)</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 7.1 — Listening Levels Pyramid (from least to most effective)</div>
+        <div class="figure-body">
+          <div class="pyramid">
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--teal);width:220px">Empathic Listening — understand to respond meaningfully</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--sky);width:270px">Attentive Listening — focused, engaged, remembering</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--gold);width:320px">Selective Listening — hearing only what interests us</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--coral);width:370px">Pretend Listening — nodding while mind wanders</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--muted);width:420px">Ignoring — not listening at all</div></div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:.5rem;text-align:center">Most people operate at levels 1–3. Effective communicators aim for level 5</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Active Listening Techniques (SOLER Model)</h4>
+      <p>The SOLER framework (Gerard Egan) provides a practical behavioural guide for demonstrating active listening:</p>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>S — Sit Squarely</h5>Face the speaker directly. Body orientation signals engagement</div>
+        <div class="d-cell teal"><h5>O — Open Posture</h5>Uncross arms and legs. Closed posture signals defensiveness</div>
+        <div class="d-cell sky"><h5>L — Lean Forward</h5>Slight lean shows interest; too far feels intrusive</div>
+        <div class="d-cell coral"><h5>E — Eye Contact</h5>Maintain appropriate eye contact (60–70% of the time)</div>
+        <div class="d-cell navy"><h5>R — Relax</h5>Be calm and natural; tension is contagious</div>
+      </div>
+      <p style="margin-top:.8rem">Beyond body language, active listening requires internal behaviours:</p>
+      <ul>
+        <li>Withhold judgement until the speaker has finished</li>
+        <li>Paraphrase to confirm understanding: "So what you're saying is…"</li>
+        <li>Ask clarifying questions, not leading questions</li>
+        <li>Reflect feelings: "It sounds like you feel frustrated by this…"</li>
+        <li>Summarise key points at natural breaks</li>
+        <li>Tolerate silences without rushing to fill them</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 8 -->
+<div class="module" id="mod8">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 8</span>
+    <h3>Questioning Techniques</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Anatomy of a Powerful Question</h4>
+      <p>Questions are among the most powerful communication tools available. They drive discovery, surface assumptions, open minds, resolve ambiguity, and build understanding. The ability to ask the right question at the right time is a hallmark of skilled communicators.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 8.1 — Question Types and Their Purposes</div>
+        <div class="figure-body">
+          <table class="data-table">
+            <tr><th>Type</th><th>Purpose</th><th>Example</th><th>Use When</th></tr>
+            <tr><td><strong>Open</strong></td><td>Gather information, explore views</td><td>"What are your thoughts on…?"</td><td>Beginning a conversation, exploring</td></tr>
+            <tr><td><strong>Closed</strong></td><td>Confirm facts, get yes/no</td><td>"Did the report arrive?"</td><td>Verifying specifics</td></tr>
+            <tr><td><strong>Probing</strong></td><td>Go deeper, uncover root cause</td><td>"Can you tell me more about that?"</td><td>After an initial answer</td></tr>
+            <tr><td><strong>Hypothetical</strong></td><td>Explore possibilities</td><td>"What would happen if…?"</td><td>Planning, problem-solving</td></tr>
+            <tr><td><strong>Reflective</strong></td><td>Redirect speaker's own words</td><td>"You mentioned feeling overlooked — tell me more?"</td><td>Coaching, counselling</td></tr>
+            <tr><td><strong>Leading</strong></td><td>Steer toward a pre-set answer</td><td>"Surely you agree that…?"</td><td>Avoid in most contexts — manipulative</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Funnel Questioning Technique</h4>
+      <p>Funnel questioning moves from broad, open questions to specific, closed ones — gradually narrowing focus to arrive at precise, actionable information:</p>
+      <div class="figure">
+        <div class="figure-title">Figure 8.2 — The Questioning Funnel</div>
+        <div class="figure-body">
+          <div class="pyramid">
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--navy);width:200px;font-size:11px">Closed: "So the deadline is Friday?"</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--teal);width:280px;font-size:11px">Specific: "What resources do you need?"</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--sky);width:360px;font-size:11px">Probing: "What's causing the delay?"</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--gold);width:440px;font-size:11px">Open: "Tell me about the project status…"</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION C — NON-VERBAL
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secC" style="border-left-color:var(--sky)">
+  <h2>Section C — Non-Verbal Communication</h2>
+  <p>Over 60% of interpersonal communication is non-verbal. This section examines body language, spatial behaviour, and facial expression as complete communication systems in their own right.</p>
+  <div class="meta"><span><strong>3</strong> Modules</span><span><strong>Intermediate</strong> Level</span></div>
+</div>
+
+<!-- MODULE 9 -->
+<div class="module" id="mod9">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 9</span>
+    <h3>Body Language &amp; Kinesics</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Understanding Kinesics</h4>
+      <p>Kinesics is the study of body movement as communication — including gestures, posture, gait, and facial expressions. Introduced by anthropologist Ray Birdwhistell, kinesics recognises that every movement of the body conveys meaning, whether intentional or not.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 9.1 — Kinesic Communication Categories</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-3">
+            <div class="d-cell gold"><h5>Emblems</h5>Gestures with direct verbal translation (thumbs up = "good", wave = "hello")</div>
+            <div class="d-cell teal"><h5>Illustrators</h5>Reinforce verbal messages (spreading hands when saying "huge")</div>
+            <div class="d-cell sky"><h5>Affect Displays</h5>Facial and body expressions showing emotion (drooped shoulders = dejection)</div>
+            <div class="d-cell coral"><h5>Regulators</h5>Control conversation flow (nodding to encourage, raising hand to stop)</div>
+            <div class="d-cell navy"><h5>Adaptors</h5>Self-soothing behaviours (touching face, tapping foot) often signals anxiety</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Power Postures and Status Signals</h4>
+      <p>Research by Amy Cuddy and others shows that body posture affects both how others perceive us and our own internal state (cortisol/testosterone balance). High-power postures take up more space; low-power postures contract and close.</p>
+      <div class="do-dont">
+        <div class="do-box">
+          <h5>High-Power Body Language</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Upright spine, shoulders back and relaxed</li>
+            <li>Chin parallel to floor (not tilted down)</li>
+            <li>Open chest, arms uncrossed</li>
+            <li>Deliberate, purposeful movement</li>
+            <li>Occupy space confidently</li>
+            <li>Still hands when not gesturing</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <h5>Low-Power Body Language (to avoid)</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Slouching, hunched shoulders</li>
+            <li>Chin tucked, looking at floor</li>
+            <li>Arms crossed or self-hugging</li>
+            <li>Fidgeting, excessive movement</li>
+            <li>Making yourself physically smaller</li>
+            <li>Touching face/neck repeatedly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 10 -->
+<div class="module" id="mod10">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 10</span>
+    <h3>Proxemics — The Language of Space</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Edward Hall's Proxemic Zones</h4>
+      <p>Anthropologist Edward Hall coined the term <em>proxemics</em> to describe how humans use physical space as a form of communication. Violating someone's spatial expectations communicates dominance, aggression, or disrespect — depending on context.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 10.1 — Hall's Four Proxemic Zones</div>
+        <div class="figure-body">
+          <div class="circle-model">
+            <div class="circle-item">
+              <div class="circle" style="background:var(--coral);width:80px;height:80px;font-size:14px">0–45cm</div>
+              <div class="circle-label">Intimate Zone<br/><span style="color:var(--coral);font-size:10px">Partners, family only</span></div>
+            </div>
+            <div class="circle-item">
+              <div class="circle" style="background:var(--gold);width:80px;height:80px;font-size:14px">45–120cm</div>
+              <div class="circle-label">Personal Zone<br/><span style="color:var(--gold);font-size:10px">Close friends</span></div>
+            </div>
+            <div class="circle-item">
+              <div class="circle" style="background:var(--sky);width:80px;height:80px;font-size:14px">1.2–3.6m</div>
+              <div class="circle-label">Social Zone<br/><span style="color:var(--sky);font-size:10px">Colleagues, clients</span></div>
+            </div>
+            <div class="circle-item">
+              <div class="circle" style="background:var(--navy);width:80px;height:80px;font-size:14px">3.6m+</div>
+              <div class="circle-label">Public Zone<br/><span style="color:var(--muted);font-size:10px">Presentations, speeches</span></div>
+            </div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Cross-Cultural Note:</strong> Proxemic zones vary significantly by culture. Mediterranean, Latin, and Middle Eastern cultures typically prefer closer proximity than Northern European or East Asian cultures. Always follow the other person's lead.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 11 -->
+<div class="module" id="mod11">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 11</span>
+    <h3>Facial Expressions &amp; Eye Contact</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Universal Facial Expressions (Ekman)</h4>
+      <p>Psychologist Paul Ekman identified seven universal facial expressions that appear across all human cultures — demonstrating that certain emotional expressions are biologically innate, not culturally learned:</p>
+      <div class="d-grid d-grid-4" style="margin:.6rem 0">
+        <div class="d-cell gold"><h5>Happiness</h5>Duchenne smile — genuine eye crinkle + upturned corners</div>
+        <div class="d-cell coral"><h5>Anger</h5>Lowered brows, tightened jaw, narrowed eyes</div>
+        <div class="d-cell teal"><h5>Surprise</h5>Raised brows, wide eyes, open mouth</div>
+        <div class="d-cell sky"><h5>Fear</h5>Raised brows, wide eyes, tense lower lip</div>
+        <div class="d-cell navy"><h5>Disgust</h5>Raised upper lip, wrinkled nose</div>
+        <div class="d-cell gold"><h5>Sadness</h5>Drooped inner brows, downturned corners</div>
+        <div class="d-cell teal"><h5>Contempt</h5>Unilateral lip corner pull — the only asymmetric expression</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Eye Contact — Calibrating for Impact</h4>
+      <p>Eye contact is one of the most powerful non-verbal signals. Sustained, appropriate eye contact communicates confidence, honesty, and engagement. Too much feels threatening; too little signals dishonesty or discomfort.</p>
+      <table class="data-table">
+        <tr><th>Context</th><th>Recommended Eye Contact</th><th>Rationale</th></tr>
+        <tr><td>One-to-one conversation</td><td>60–70% of the time</td><td>Natural, not staring; allows processing pauses</td></tr>
+        <tr><td>Group presentation</td><td>3–5 sec per person</td><td>Creates personal connection with each audience member</td></tr>
+        <tr><td>Negotiation</td><td>Higher — 70–80%</td><td>Signals confidence and sincerity</td></tr>
+        <tr><td>Active listening</td><td>Sustained, with nods</td><td>Confirms you are engaged and following</td></tr>
+        <tr><td>Cross-cultural settings</td><td>Adapt to cultural norms</td><td>Prolonged eye contact is disrespectful in some cultures</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION D — WRITTEN COMMUNICATION
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secD" style="border-left-color:var(--coral)">
+  <h2>Section D — Written Communication Skills</h2>
+  <p>Professional writing is a critical career skill. This section covers the principles of effective written communication, from structure and grammar to email etiquette and formal report writing.</p>
+  <div class="meta"><span><strong>3</strong> Modules</span><span><strong>Intermediate</strong> Level</span></div>
+</div>
+
+<!-- MODULE 12 -->
+<div class="module" id="mod12">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 12</span>
+    <h3>Principles of Written Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Writing Process: Four Stages</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 12.1 — The Four-Stage Writing Process</div>
+        <div class="figure-body">
+          <div class="progress-steps">
+            <div class="ps-step"><div class="ps-num" style="background:var(--gold)">1</div><div class="ps-label">Pre-writing<br/>Plan &amp; Outline</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--teal)">2</div><div class="ps-label">Drafting<br/>Write freely</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--sky)">3</div><div class="ps-label">Revising<br/>Improve structure</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--navy)">4</div><div class="ps-label">Editing &amp; Proof<br/>Polish &amp; correct</div></div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Key Insight:</strong> Most poor writing fails in stage 1 (no planning) and skips stage 3 (no revision). Experienced writers spend as much time revising as drafting.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Tone in Written Communication</h4>
+      <p>Unlike spoken communication, written messages cannot rely on voice, facial expression, or body language to convey tone. This makes deliberate word choice critical. Tone in writing is conveyed through:</p>
+      <ul>
+        <li><strong>Word choice:</strong> "We need this by Friday" vs. "We would appreciate receiving this by Friday"</li>
+        <li><strong>Sentence length:</strong> Short sentences feel urgent or firm; longer sentences feel more conversational</li>
+        <li><strong>Person:</strong> First person (I/we) is warmer; third person is more formal and distant</li>
+        <li><strong>Punctuation:</strong> Exclamation marks feel casual; excessive use feels unprofessional</li>
+        <li><strong>Opening/closing formulas:</strong> "Dear Sir" vs. "Hi James" set the register immediately</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 13 -->
+<div class="module" id="mod13">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 13</span>
+    <h3>Email &amp; Digital Communication Etiquette</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Professional Email Structure</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 13.1 — Anatomy of a Professional Email</div>
+        <div class="figure-body">
+          <div style="background:var(--white);border:1.5px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px">
+            <div style="background:var(--navy);color:#fff;padding:.5rem 1rem;font-size:11px;font-weight:700">PROFESSIONAL EMAIL STRUCTURE</div>
+            <div style="padding:.8rem 1rem;border-bottom:1px solid var(--border)"><span style="color:var(--muted);display:inline-block;width:60px">Subject:</span><span style="color:var(--teal);font-weight:600">Clear, specific, action-oriented — ≤6 words</span></div>
+            <div style="padding:.8rem 1rem;border-bottom:1px solid var(--border)"><span style="color:var(--muted);display:inline-block;width:60px">Greeting:</span><span>Formal: "Dear Mr. Sharma," / Semi-formal: "Hi Priya,"</span></div>
+            <div style="padding:.8rem 1rem;border-bottom:1px solid var(--border)"><span style="color:var(--muted);display:inline-block;width:60px">Opening:</span><span>Purpose of email in one sentence. No fluff ("Hope you're well" before the point)</span></div>
+            <div style="padding:.8rem 1rem;border-bottom:1px solid var(--border)"><span style="color:var(--muted);display:inline-block;width:60px">Body:</span><span>Key information — short paragraphs (3–4 lines max). Use bullets for lists</span></div>
+            <div style="padding:.8rem 1rem;border-bottom:1px solid var(--border)"><span style="color:var(--muted);display:inline-block;width:60px">CTA:</span><span style="color:var(--gold);font-weight:600">One clear call to action: what do you need, by when?</span></div>
+            <div style="padding:.8rem 1rem"><span style="color:var(--muted);display:inline-block;width:60px">Close:</span><span>"Kind regards," / "Best regards," + Full name + Title + Contact</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Digital Communication Do's and Don'ts</h4>
+      <div class="do-dont">
+        <div class="do-box">
+          <h5>Best Practices</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Reply within 24 hours (business hours)</li>
+            <li>Use descriptive subject lines</li>
+            <li>CC only those who need to know</li>
+            <li>Use "Reply All" sparingly</li>
+            <li>Re-read before sending</li>
+            <li>Acknowledge receipt even if full reply follows later</li>
+            <li>Use plain text when formatting may not render</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <h5>Common Mistakes</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Sending emotional emails in the heat of the moment</li>
+            <li>Vague subjects like "Update" or "Hi"</li>
+            <li>Walls of unbroken text</li>
+            <li>Excessive exclamation marks!!!!!</li>
+            <li>Using ALL CAPS (perceived as shouting)</li>
+            <li>Sending sensitive information in email</li>
+            <li>Forwarding without checking full thread</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 14 -->
+<div class="module" id="mod14">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 14</span>
+    <h3>Reports, Proposals &amp; Business Documentation</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Report Writing Structure (IMRaD + Executive Summary)</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 14.1 — Standard Business Report Structure</div>
+        <div class="figure-body">
+          <div class="progress-steps">
+            <div class="ps-step"><div class="ps-num" style="background:var(--navy)">1</div><div class="ps-label">Title Page</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--gold)">2</div><div class="ps-label">Executive Summary</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--teal)">3</div><div class="ps-label">Introduction</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--sky)">4</div><div class="ps-label">Findings / Analysis</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--coral)">5</div><div class="ps-label">Conclusions</div></div>
+            <div class="ps-step"><div class="ps-num" style="background:var(--navy)">6</div><div class="ps-label">Recommendations</div></div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Executive Summary Rule:</strong> Busy senior leaders read only the executive summary. It must be a self-contained document — conclusions and recommendations stated up front, not buried at the end.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION E — PRESENTATION SKILLS
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secE" style="border-left-color:var(--navy)">
+  <h2>Section E — Presentation Skills</h2>
+  <p>Presentation skills are among the highest-value professional competencies. This section is the most extensive in the volume — covering planning, storytelling, slide design, delivery, Q&amp;A management, and virtual presenting.</p>
+  <div class="meta"><span><strong>6</strong> Modules</span><span><strong>Advanced</strong> Level</span><span>Core Training Focus</span></div>
+</div>
+
+<!-- MODULE 15 -->
+<div class="module" id="mod15">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 15</span>
+    <h3>Presentation Planning &amp; Audience Analysis</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The 5W Framework for Presentation Planning</h4>
+      <p>Before a single slide is created, effective presenters invest time in strategic planning. The 5W framework ensures that the presentation is purpose-built for its audience and context:</p>
+      <div class="figure">
+        <div class="figure-title">Figure 15.1 — Presentation Planning: The 5W Framework</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-3">
+            <div class="d-cell gold"><h5>WHO is the audience?</h5>Knowledge level, role, expectations, cultural background, size</div>
+            <div class="d-cell teal"><h5>WHAT is the objective?</h5>Inform, persuade, inspire, train, update? One clear goal</div>
+            <div class="d-cell sky"><h5>WHY does it matter to them?</h5>What's in it for the audience? The WIIFM ("What's in it for me?") principle</div>
+            <div class="d-cell coral"><h5>WHERE will it be delivered?</h5>Room size, technology, seating arrangement, virtual/in-person</div>
+            <div class="d-cell navy"><h5>WHEN and for how long?</h5>Time of day, duration, how many speakers before/after</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Audience Analysis Matrix</h4>
+      <p>Understanding your audience is the most critical step in presentation preparation. Use this matrix to profile your audience before designing content:</p>
+      <table class="data-table">
+        <tr><th>Dimension</th><th>Questions to Ask</th><th>Impact on Presentation</th></tr>
+        <tr><td>Knowledge</td><td>What do they already know? What's their expertise level?</td><td>Determines technical depth, jargon level, and amount of background context needed</td></tr>
+        <tr><td>Attitude</td><td>Are they supportive, neutral, or resistant to your message?</td><td>Resistant audiences need more evidence; supportive ones need clear action steps</td></tr>
+        <tr><td>Interest</td><td>Why are they here? Is attendance voluntary or mandatory?</td><td>Mandatory audiences need an early hook; interested audiences can go deeper faster</td></tr>
+        <tr><td>Decision-making</td><td>Who makes the decision? Who influences it?</td><td>Tailor closing ask to the decision-maker's actual authority</td></tr>
+        <tr><td>Diversity</td><td>Different roles, cultures, generations in the room?</td><td>Use inclusive examples; avoid culture-specific humour or references</td></tr>
+      </table>
+    </div>
+
+    <div class="lesson">
+      <h4>Setting Clear Objectives — The SMART Goal Framework</h4>
+      <p>Every presentation must have a single, clear objective stated as a SMART goal:</p>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>Specific</h5>"Persuade the board to approve ₹50 lakh budget increase for Q3 training"</div>
+        <div class="d-cell teal"><h5>Measurable</h5>You can check if the goal was achieved (approval = yes/no)</div>
+        <div class="d-cell sky"><h5>Achievable</h5>Realistic given your audience, evidence, and time available</div>
+        <div class="d-cell coral"><h5>Relevant</h5>Aligned with what the audience cares about and has power to act on</div>
+        <div class="d-cell navy"><h5>Time-bound</h5>Decision/action by a specific date or during the session itself</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 16 -->
+<div class="module" id="mod16">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 16</span>
+    <h3>Structure, Narrative &amp; Storytelling</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Classic Three-Part Structure</h4>
+      <p>The most reliable presentation structure is the three-part model, which dates back to Aristotle's <em>Rhetoric</em>. Its power lies in its alignment with how the human brain naturally processes and retains information.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 16.1 — The Three-Part Presentation Structure</div>
+        <div class="figure-body">
+          <div class="diagram" style="flex-direction:column;gap:.8rem">
+            <div class="d-box gold" style="width:100%;text-align:left;padding:1rem">
+              <strong>OPENING (10–15% of total time)</strong><br/>
+              <small>Hook → Context → Objective → Agenda ("Tell them what you'll tell them")</small>
+            </div>
+            <div class="d-box teal" style="width:100%;text-align:left;padding:1rem">
+              <strong>BODY (70–75% of total time)</strong><br/>
+              <small>2–5 key points with evidence, examples, and stories ("Tell them")</small>
+            </div>
+            <div class="d-box navy" style="width:100%;text-align:left;padding:1rem">
+              <strong>CLOSING (10–20% of total time)</strong><br/>
+              <small>Summary → Key takeaway → Call to action → Memorable close ("Tell them what you told them")</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The STAR Storytelling Framework</h4>
+      <p>Data informs, but stories persuade. The brain processes narrative 22 times more effectively than raw information (Stanford research). The STAR framework provides a reliable story structure for presentations:</p>
+      <div class="figure">
+        <div class="figure-title">Figure 16.2 — STAR Storytelling Model</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold"><h5>S — Situation</h5>Set the scene. Where, when, who. Create context for the audience</div>
+            <div class="d-cell teal"><h5>T — Task / Tension</h5>What was the challenge, problem, or conflict? Tension creates engagement</div>
+            <div class="d-cell sky"><h5>A — Action</h5>What was done? Concrete steps, decisions, and behaviours</div>
+            <div class="d-cell coral"><h5>R — Result</h5>What happened? Quantified outcome + lesson / insight for the audience</div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Story Science:</strong> When a speaker tells a vivid story, the brains of both speaker and listener synchronise neural activity — a phenomenon called "neural coupling." The more concrete and specific the story, the stronger the coupling and the more persuasive the impact.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Minto Pyramid Principle — Structured Logic</h4>
+      <p>Barbara Minto's Pyramid Principle (developed at McKinsey) teaches that effective communication leads with the conclusion and then supports it with arguments — not the reverse. This is counter-intuitive for many, but dramatically more effective for busy audiences.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 16.3 — Minto's Pyramid: Conclusion-First Logic</div>
+        <div class="figure-body">
+          <div class="pyramid">
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--gold);width:260px">ANSWER / RECOMMENDATION<br/><small style="font-weight:400">Lead with this — your governing thought</small></div></div>
+            <div class="pyr-row" style="gap:1rem">
+              <div class="pyr-block" style="background:var(--teal);width:140px">Key Argument 1</div>
+              <div class="pyr-block" style="background:var(--teal);width:140px">Key Argument 2</div>
+              <div class="pyr-block" style="background:var(--teal);width:140px">Key Argument 3</div>
+            </div>
+            <div class="pyr-row" style="gap:.5rem">
+              <div class="pyr-block" style="background:var(--sky);width:90px;font-size:10px">Support</div>
+              <div class="pyr-block" style="background:var(--sky);width:90px;font-size:10px">Support</div>
+              <div class="pyr-block" style="background:var(--sky);width:90px;font-size:10px">Support</div>
+              <div class="pyr-block" style="background:var(--sky);width:90px;font-size:10px">Support</div>
+              <div class="pyr-block" style="background:var(--sky);width:90px;font-size:10px">Support</div>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:.5rem;text-align:center">Each lower level answers "Why?" about the level above it. Arguments group by deduction or induction.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Problem–Solution–Benefit Structure</h4>
+      <p>For persuasive presentations, the PSB structure is highly effective because it frames the presenter's proposal as the natural solution to a pain the audience recognises:</p>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell coral"><h5>Problem — Establish Pain</h5>Describe the current situation in terms the audience finds troubling. Use evidence and emotion</div>
+        <div class="d-cell gold"><h5>Solution — Propose Resolution</h5>Introduce your idea as the answer. Keep it clear and simple first, then add detail</div>
+        <div class="d-cell teal"><h5>Benefit — Paint the Future</h5>Show what success looks like. Quantify gains, reduce perceived risk, make it vivid</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 17 -->
+<div class="module" id="mod17">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 17</span>
+    <h3>Visual Aids, Slide Design &amp; Data Visualisation</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Role of Visual Aids</h4>
+      <p>Visual aids serve three functions in presentations: they aid comprehension of complex information, provide memory anchors for the audience, and give the speaker a structure to follow. However, poorly designed visual aids actively harm communication — they distract, confuse, and undermine credibility.</p>
+      <div class="stat-cards">
+        <div class="stat-card gold"><div class="sc-num">65%</div><div class="sc-label">People are visual learners</div></div>
+        <div class="stat-card teal"><div class="sc-num">6×</div><div class="sc-label">More likely to recall visual info</div></div>
+        <div class="stat-card"><div class="sc-num">3 sec</div><div class="sc-label">Time to read a good slide</div></div>
+        <div class="stat-card coral"><div class="sc-num">90%</div><div class="sc-label">Info transmitted is visual</div></div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Three Cardinal Rules of Slide Design</h4>
+      <div class="key-concept">
+        <strong>Rule 1 — One Idea Per Slide:</strong> Each slide makes ONE point. If you find yourself writing "and also…", that's a new slide.<br/><br/>
+        <strong>Rule 2 — The Audience Reads OR Listens, Not Both:</strong> Text-heavy slides force the audience to read instead of listen. Use images, headlines, and minimal text.<br/><br/>
+        <strong>Rule 3 — The Slide Works for You, Not Instead of You:</strong> The presenter IS the presentation. Slides are supporting material, not a script.
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Slide Design Principles (Garr Reynolds — Presentation Zen)</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 17.1 — Before vs. After Slide Redesign</div>
+        <div class="figure-body">
+          <div class="d-grid" style="grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:#f9f1f1;border:2px solid var(--coral);border-radius:8px;padding:1rem">
+              <div style="font-size:11px;font-weight:700;color:var(--coral);margin-bottom:.6rem">❌ POOR SLIDE DESIGN</div>
+              <div style="font-size:11px;color:var(--text)">
+                <strong style="font-size:13px">Q3 Sales Performance Update and Analysis including Regional Breakdown</strong><br/><br/>
+                • Sales in Q3 were up by 12.4% compared to the previous quarter which showed only 8.1% growth, indicating a positive trend<br/>
+                • The North region performed exceptionally well with 18% growth while South showed modest 6% improvement<br/>
+                • Key factors contributing to this include: improved CRM adoption (78% vs 54% previously), new incentive structures introduced in July, enhanced training programs...<br/>
+                • Recommendation: Continue current approach and expand North region initiatives
+              </div>
+            </div>
+            <div style="background:#f1f9f4;border:2px solid var(--teal);border-radius:8px;padding:1rem">
+              <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:.6rem">✓ EFFECTIVE SLIDE DESIGN</div>
+              <div style="text-align:center">
+                <div style="font-size:26px;font-weight:800;color:var(--navy)">Q3 Sales Up 12%</div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:.8rem">Best growth in 6 quarters</div>
+                <div style="display:flex;justify-content:center;gap:1.5rem">
+                  <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:var(--teal)">18%</div><div style="font-size:10px;color:var(--muted)">North Region</div></div>
+                  <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:var(--gold)">6%</div><div style="font-size:10px;color:var(--muted)">South Region</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Choosing the Right Chart Type</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 17.2 — Chart Selection Guide</div>
+        <div class="figure-body">
+          <table class="data-table">
+            <tr><th>Chart Type</th><th>Use When</th><th>Avoid When</th></tr>
+            <tr><td>Bar / Column Chart</td><td>Comparing categories; ranking items</td><td>Showing change over time (use line instead)</td></tr>
+            <tr><td>Line Chart</td><td>Showing trends over time; continuous data</td><td>Comparing unrelated categories</td></tr>
+            <tr><td>Pie Chart</td><td>Showing proportions of a whole (≤5 segments)</td><td>Comparing values (use bar instead); more than 5 slices</td></tr>
+            <tr><td>Scatter Plot</td><td>Showing correlation between two variables</td><td>Non-specialist audiences without explanation</td></tr>
+            <tr><td>Table</td><td>Showing exact values; reference material</td><td>Making a visual point — tables require reading, not viewing</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 18 -->
+<div class="module" id="mod18">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 18</span>
+    <h3>Stage Presence, Confidence &amp; Delivery Techniques</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Managing Presentation Anxiety (Glossophobia)</h4>
+      <p>Fear of public speaking is the most common phobia, affecting an estimated 75% of the population. Understanding the physiology of performance anxiety allows presenters to reframe and harness it rather than be controlled by it.</p>
+      <div class="figure">
+        <div class="figure-title">Figure 18.1 — Anxiety Reframing: Fear vs. Excitement</div>
+        <div class="figure-body">
+          <div class="d-grid" style="grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="d-cell coral">
+              <h5>Symptoms of Anxiety</h5>
+              <ul style="font-size:12px;padding-left:1rem">
+                <li>Increased heart rate</li>
+                <li>Adrenaline surge</li>
+                <li>Heightened alertness</li>
+                <li>Physical energy boost</li>
+                <li>Dry mouth, butterflies</li>
+              </ul>
+            </div>
+            <div class="d-cell teal">
+              <h5>Reframe as Excitement</h5>
+              <ul style="font-size:12px;padding-left:1rem">
+                <li>Body is preparing for performance</li>
+                <li>Adrenaline sharpens focus</li>
+                <li>Heightened alertness = more engaging</li>
+                <li>Channel energy into voice and gesture</li>
+                <li>Say "I am excited" — not "I am nervous"</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Harvard Research (Alison Wood Brooks, 2014):</strong> People told to say "I am excited" before an anxiety-inducing task performed significantly better than those told to "calm down." Excitement and anxiety are physiologically identical — only the label differs.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Opening Hook — First 30 Seconds</h4>
+      <p>Audiences form an impression of a presenter within the first 30 seconds. An effective opening hook immediately captures attention and signals that this presentation will be worth their time. Avoid starting with "Good morning, my name is…" — this wastes the most valuable real estate in your presentation.</p>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>Provocative Question</h5>"What if I told you we're losing ₹2 crore every month to a problem we can solve today?"</div>
+        <div class="d-cell teal"><h5>Surprising Statistic</h5>An unexpected data point that challenges assumptions</div>
+        <div class="d-cell sky"><h5>Vivid Story</h5>A 60-second story that illustrates the problem you're solving</div>
+        <div class="d-cell coral"><h5>Bold Statement</h5>A counter-intuitive claim that makes the audience want to know more</div>
+        <div class="d-cell navy"><h5>Demonstration</h5>Show something that makes the point without words first</div>
+        <div class="d-cell"><h5>Silence</h5>3–5 seconds of deliberate silence before speaking — creates instant presence</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Movement and Space on Stage</h4>
+      <p>Purposeful movement enhances a presentation; random, nervous movement destroys it. Use the stage deliberately:</p>
+      <ul>
+        <li><strong>Home base:</strong> Establish a centre position where you return between moves</li>
+        <li><strong>Move with intention:</strong> Walk to a new position to signal a new point or section</li>
+        <li><strong>Avoid pacing:</strong> Repetitive side-to-side movement is distracting and signals anxiety</li>
+        <li><strong>Proximity for impact:</strong> Move toward the audience during key points to increase intimacy and impact</li>
+        <li><strong>Plant your feet:</strong> When making your most important point, stop moving completely</li>
+        <li><strong>Use the full space:</strong> Confined movement signals timidity; filling the space signals confidence</li>
+      </ul>
+    </div>
+
+    <div class="lesson">
+      <h4>The PREP Formula for Verbal Delivery</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 18.2 — PREP Structure for Impromptu and Prepared Speaking</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold"><h5>P — Point</h5>State your main message in one sentence first</div>
+            <div class="d-cell teal"><h5>R — Reason</h5>Explain why it is true or important</div>
+            <div class="d-cell sky"><h5>E — Example</h5>Illustrate with a specific, concrete example or story</div>
+            <div class="d-cell coral"><h5>P — Point</h5>Restate the point. Repetition = retention</div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>Exercise:</strong> Give participants a random topic (e.g., "The best investment you can make") and 30 seconds to prepare a 2-minute PREP response. Debrief on clarity and persuasive impact.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 19 -->
+<div class="module" id="mod19">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 19</span>
+    <h3>Handling Questions &amp; Audience Interaction</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Q&amp;A Session as an Opportunity</h4>
+      <p>Most presenters dread Q&amp;A. Expert presenters welcome it — it is the moment when presentations become conversations, and when you can demonstrate depth of knowledge and authentic engagement with your audience. The Q&amp;A session often has a stronger impact on decision-making than the formal presentation itself.</p>
+
+      <div class="figure">
+        <div class="figure-title">Figure 19.1 — The LEAD Framework for Answering Questions</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell gold"><h5>L — Listen</h5>Listen fully before thinking about the answer. Don't interrupt or second-guess</div>
+            <div class="d-cell teal"><h5>E — Echo / Clarify</h5>Paraphrase the question back. Ensures accuracy; buys thinking time; ensures audience heard it</div>
+            <div class="d-cell sky"><h5>A — Answer</h5>Give a direct, concise answer first — then support if needed. Never bluff or waffle</div>
+            <div class="d-cell coral"><h5>D — Direct Back</h5>Return eye contact and conversation to the full group: "Does that answer your question?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Handling Difficult Questions and Hostile Questioners</h4>
+      <table class="data-table">
+        <tr><th>Situation</th><th>Technique</th><th>Example Response</th></tr>
+        <tr><td>You don't know the answer</td><td>Acknowledge and follow up</td><td>"That's a great question — I want to give you an accurate answer. Let me get back to you by end of day."</td></tr>
+        <tr><td>Hostile or aggressive question</td><td>Depersonalise and validate</td><td>"I understand there's a concern here — let me address the substance of it…"</td></tr>
+        <tr><td>Question that derails your flow</td><td>Park and continue</td><td>"That's important — I'd like to address it in a moment/after the session."</td></tr>
+        <tr><td>Multi-part complex question</td><td>Separate and prioritise</td><td>"There are two questions in there — let me take them one at a time."</td></tr>
+        <tr><td>No questions at all</td><td>Seed a question</td><td>"A question I often get asked is…" — answer it yourself to open the floor</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 20 -->
+<div class="module" id="mod20">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 20</span>
+    <h3>Virtual &amp; Online Presentation Skills</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Why Virtual Presenting Is Harder</h4>
+      <p>Virtual presentations strip away most of the natural non-verbal communication that makes in-person presenting effective. The result is an environment with far fewer engagement signals, much higher cognitive load, and dramatically shorter audience attention spans. Research shows audience attention in virtual presentations drops significantly after just 10 minutes without interaction.</p>
+
+      <div class="figure">
+        <div class="figure-title">Figure 20.1 — Virtual vs. In-Person Communication Comparison</div>
+        <div class="figure-body">
+          <table class="data-table">
+            <tr><th>Factor</th><th>In-Person</th><th>Virtual</th><th>Mitigation Strategy</th></tr>
+            <tr><td>Non-verbal signals</td><td>Full body available</td><td>Face only (sometimes)</td><td>Exaggerate facial expressions; use hand gestures within camera frame</td></tr>
+            <tr><td>Energy transfer</td><td>Physical presence felt</td><td>Mediated through screen</td><td>Increase vocal energy by 20%; sit forward; smile more</td></tr>
+            <tr><td>Eye contact</td><td>Natural</td><td>Camera vs. screen paradox</td><td>Speak TO the camera, not to faces on screen — look into the lens</td></tr>
+            <tr><td>Audience feedback</td><td>Constant, real-time</td><td>Muted, delayed, or absent</td><td>Build in explicit check-ins; use polls, chat, and breakouts</td></tr>
+            <tr><td>Attention span</td><td>20–30 min average</td><td>10–12 min average</td><td>Change format/activity every 8–10 minutes</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Virtual Presenter Checklist</h4>
+      <div class="do-dont">
+        <div class="do-box">
+          <h5>Technical Setup</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Camera at eye level (not below — unflattering angle)</li>
+            <li>Light source in front of you, not behind</li>
+            <li>Professional, uncluttered background or virtual background</li>
+            <li>Headset or directional microphone for clear audio</li>
+            <li>Stable, wired internet connection if possible</li>
+            <li>Close all non-essential applications; disable notifications</li>
+          </ul>
+        </div>
+        <div class="do-box" style="background:#f0f7ff;border-color:#90b8e0">
+          <h5 style="color:#1a3c6e">Engagement Techniques</h5>
+          <ul style="font-size:.85rem;padding-left:1rem">
+            <li>Use participant names throughout</li>
+            <li>Run polls every 10–12 minutes</li>
+            <li>Use chat for questions and reactions</li>
+            <li>Assign breakout rooms for discussion</li>
+            <li>Use annotation tools for collaborative activities</li>
+            <li>Shorten content — virtual sessions need 30% less content than in-person</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION F — INTERPERSONAL SKILLS
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secF" style="border-left-color:var(--coral)">
+  <h2>Section F — Interpersonal Communication</h2>
+  <p>Advanced interpersonal skills for navigating complex communication scenarios — assertiveness, conflict, persuasion, and cross-cultural communication.</p>
+  <div class="meta"><span><strong>4</strong> Modules</span><span><strong>Advanced</strong> Level</span></div>
+</div>
+
+<!-- MODULE 21 -->
+<div class="module" id="mod21">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 21</span>
+    <h3>Assertive Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Four Communication Styles</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 21.1 — The Four Communication Styles Matrix</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-4">
+            <div class="d-cell coral"><h5>Aggressive</h5>Wins at others' expense. Dominates, intimidates, dismisses others' needs. Short-term compliance, long-term resentment</div>
+            <div class="d-cell gold"><h5>Assertive ✓</h5>Expresses needs clearly and respectfully. Respects self AND others. Builds long-term relationships and mutual respect</div>
+            <div class="d-cell sky"><h5>Passive</h5>Avoids conflict by suppressing needs. Often leads to resentment, being overlooked, and eventually passive aggression</div>
+            <div class="d-cell navy"><h5>Passive-Aggressive</h5>Appears cooperative but sabotages indirectly. Sarcasm, silent treatment, deliberate inefficiency. Highly toxic to teams</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The DESC Assertiveness Framework</h4>
+      <div class="d-grid d-grid-4">
+        <div class="d-cell gold"><h5>D — Describe</h5>Describe the specific behaviour factually, without judgment: "When you interrupt me in meetings…"</div>
+        <div class="d-cell teal"><h5>E — Express</h5>Express how it affects you using "I" statements: "…I feel dismissed and unable to contribute…"</div>
+        <div class="d-cell sky"><h5>S — Specify</h5>Specify what change you want: "…I'd like us to agree to let each person finish before responding."</div>
+        <div class="d-cell coral"><h5>C — Consequences</h5>State the positive consequence: "This will help us make better decisions together."</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 22 -->
+<div class="module" id="mod22">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 22</span>
+    <h3>Conflict Communication &amp; Difficult Conversations</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Thomas-Kilmann Conflict Modes</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 22.1 — Five Conflict Resolution Styles (Thomas-Kilmann)</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-3">
+            <div class="d-cell navy"><h5>Collaborating (High Assert + High Coop)</h5>Win-win. Ideal but time-intensive. Best for complex issues requiring full buy-in</div>
+            <div class="d-cell gold"><h5>Compromising (Mid + Mid)</h5>Partial win-win. Efficient for moderate issues. Risk: both sides slightly dissatisfied</div>
+            <div class="d-cell teal"><h5>Accommodating (Low Assert + High Coop)</h5>Lose-win. Appropriate when relationship matters more than the issue</div>
+            <div class="d-cell coral"><h5>Competing (High Assert + Low Coop)</h5>Win-lose. Emergency situations or when you're certain you're right and stakes are high</div>
+            <div class="d-cell sky"><h5>Avoiding (Low + Low)</h5>No win. Appropriate only for trivial issues or when timing is wrong</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Crucial Conversations Framework (Patterson et al.)</h4>
+      <p>A crucial conversation is any conversation where (1) the stakes are high, (2) opinions differ, and (3) emotions run strong. The STATE skills framework provides a model for navigating these with safety and respect:</p>
+      <ul>
+        <li><strong>S — Share your facts:</strong> Start with the observable, undisputable facts (not interpretations)</li>
+        <li><strong>T — Tell your story:</strong> Explain the conclusion you drew from the facts — framed as your interpretation, not the truth</li>
+        <li><strong>A — Ask for their perspective:</strong> Genuinely invite their view; you may be missing information</li>
+        <li><strong>T — Talk tentatively:</strong> Use language that signals your view is open to revision ("It seems to me…", "I wonder if…")</li>
+        <li><strong>E — Encourage testing:</strong> Make it safe for the other person to disagree, challenge, or share contrary views</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 23 -->
+<div class="module" id="mod23">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 23</span>
+    <h3>Persuasion, Influence &amp; Negotiation</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Aristotle's Three Modes of Persuasion</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 23.1 — The Persuasion Triangle (Aristotle)</div>
+        <div class="figure-body">
+          <div class="pyramid">
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--gold);width:300px">LOGOS — Logic &amp; Reason (Data, evidence, structured argument)</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--teal);width:380px">ETHOS — Credibility &amp; Character (Trust, expertise, integrity of speaker)</div></div>
+            <div class="pyr-row"><div class="pyr-block" style="background:var(--coral);width:460px">PATHOS — Emotion (Stories, values, connecting to what the audience cares about)</div></div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:.6rem;text-align:center">Aristotle argued that Ethos is the most powerful of the three. No argument works without trust in the speaker.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Cialdini's Six Principles of Influence</h4>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>Reciprocity</h5>People feel obligated to return favours. Give value first.</div>
+        <div class="d-cell teal"><h5>Commitment &amp; Consistency</h5>People follow through on prior commitments. Get small "yes" first.</div>
+        <div class="d-cell sky"><h5>Social Proof</h5>People follow what others do. Testimonials, case studies, peer adoption data.</div>
+        <div class="d-cell coral"><h5>Authority</h5>People trust credible experts. Cite credentials, research, and track record.</div>
+        <div class="d-cell navy"><h5>Liking</h5>People are influenced by those they like. Build rapport, find common ground.</div>
+        <div class="d-cell"><h5>Scarcity</h5>People value what is rare or time-limited. "Only until end of quarter."</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 24 -->
+<div class="module" id="mod24">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 24</span>
+    <h3>Intercultural Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Hofstede's Cultural Dimensions Model</h4>
+      <p>Geert Hofstede's landmark research identified key dimensions along which national cultures vary — each with significant implications for communication:</p>
+      <table class="data-table">
+        <tr><th>Dimension</th><th>Low End</th><th>High End</th><th>Communication Implication</th></tr>
+        <tr><td>Power Distance</td><td>Flat hierarchy, equality</td><td>Strong hierarchy, deference</td><td>Low PD: speak directly to any level. High PD: protocol and titles matter</td></tr>
+        <tr><td>Individualism vs. Collectivism</td><td>Group/community focus</td><td>Individual achievement</td><td>Collective cultures emphasise group harmony; avoid public criticism</td></tr>
+        <tr><td>Uncertainty Avoidance</td><td>Comfortable with ambiguity</td><td>Need rules and certainty</td><td>High UA cultures need detailed plans; low UA accept "we'll figure it out"</td></tr>
+        <tr><td>Long/Short Term Orientation</td><td>Quick results expected</td><td>Investment for future</td><td>Long-term cultures focus on relationship-building before business</td></tr>
+        <tr><td>High/Low Context</td><td>Explicit, direct communication</td><td>Implicit, indirect</td><td>High context (Japan, India): read between lines. Low context (Germany, US): say what you mean</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION G — PROFESSIONAL
+═══════════════════════════════════════════ -->
+<div class="section-hero" id="secG" style="border-left-color:var(--teal)">
+  <h2>Section G — Professional Communication Skills</h2>
+  <p>Applied communication in professional settings — running meetings, giving and receiving feedback, emotional intelligence in communication, and the peak of public speaking mastery.</p>
+  <div class="meta"><span><strong>4</strong> Modules</span><span><strong>Advanced</strong> Level</span></div>
+</div>
+
+<!-- MODULE 25 -->
+<div class="module" id="mod25">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 25</span>
+    <h3>Meeting Communication Skills</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The 3P Meeting Framework</h4>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>Purpose</h5>Every meeting must have a clear, stated objective. "FYI meetings" should be emails. Only meet to: decide, create, or solve.</div>
+        <div class="d-cell teal"><h5>Process</h5>Clear agenda distributed in advance. Time-boxed agenda items. Roles defined (facilitator, timekeeper, notetaker)</div>
+        <div class="d-cell sky"><h5>Payoff</h5>Every meeting must end with documented decisions, clear actions, owners, and deadlines. Follow up within 24 hours.</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Facilitation Techniques for Inclusive Meetings</h4>
+      <ul>
+        <li><strong>Round-robin:</strong> Deliberately invite each person's input rather than allowing dominant voices to fill the room</li>
+        <li><strong>Silent brainstorm (brainwriting):</strong> Each person writes ideas independently before sharing — prevents anchoring and groupthink</li>
+        <li><strong>Fist-to-five consensus:</strong> Participants show 0–5 fingers to indicate level of agreement — surfaces hidden dissent</li>
+        <li><strong>Parking lot:</strong> Visible space for off-agenda topics — keeps meeting on track without dismissing important points</li>
+        <li><strong>Time-boxing:</strong> Strict time limits per agenda item, enforced with respect and visible timers</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 26 -->
+<div class="module" id="mod26">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 26</span>
+    <h3>Feedback &amp; Coaching Conversations</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The SBI Feedback Model</h4>
+      <div class="d-grid d-grid-3">
+        <div class="d-cell gold"><h5>S — Situation</h5>Describe the specific situation where the behaviour occurred: "In the client call on Tuesday…"</div>
+        <div class="d-cell teal"><h5>B — Behaviour</h5>Describe the observable behaviour, not the personality: "…you interrupted the client three times…"</div>
+        <div class="d-cell sky"><h5>I — Impact</h5>Describe the actual impact on you, others, or outcomes: "…which meant we didn't fully understand their concern, and they seemed frustrated."</div>
+      </div>
+      <div class="tip"><strong>SBI Principle:</strong> Feedback should always be about observable behaviour, never about personality or assumed intent. "You interrupted" (SBI) vs. "You're aggressive and dismissive" (not SBI). The first invites change; the second invites defensiveness.</div>
+    </div>
+
+    <div class="lesson">
+      <h4>The GROW Coaching Conversation Model</h4>
+      <div class="d-grid d-grid-4">
+        <div class="d-cell gold"><h5>G — Goal</h5>"What do you want to achieve?" Set the target for this conversation</div>
+        <div class="d-cell teal"><h5>R — Reality</h5>"Where are you now?" Explore current situation honestly</div>
+        <div class="d-cell sky"><h5>O — Options</h5>"What could you do?" Generate possibilities without judging</div>
+        <div class="d-cell coral"><h5>W — Will / Way Forward</h5>"What will you do, and when?" Commit to specific action</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 27 -->
+<div class="module" id="mod27">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 27</span>
+    <h3>Emotional Intelligence in Communication</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>Goleman's Four Quadrants of Emotional Intelligence</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 27.1 — Emotional Intelligence Framework (Goleman)</div>
+        <div class="figure-body">
+          <div class="d-grid" style="grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="d-cell gold"><h5>Self-Awareness (Personal + Recognition)</h5>Recognising your own emotions, triggers, strengths, and limitations in real time</div>
+            <div class="d-cell teal"><h5>Social Awareness (Social + Recognition)</h5>Empathy — reading and understanding others' emotions; organisational awareness</div>
+            <div class="d-cell sky"><h5>Self-Management (Personal + Regulation)</h5>Controlling impulses, managing stress, staying adaptable and optimistic under pressure</div>
+            <div class="d-cell coral"><h5>Relationship Management (Social + Regulation)</h5>Inspiring, influencing, developing others; managing conflict; building teamwork</div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>EQ vs. IQ:</strong> Research (Goleman, 1995) found that EQ accounts for up to 90% of the difference between average and outstanding performers at senior leadership levels — far more than technical skills or IQ.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Empathy in Communication — The Three Levels</h4>
+      <ul>
+        <li><strong>Cognitive Empathy:</strong> Understanding how someone thinks — "I can see why you see it that way." This is intellectual perspective-taking</li>
+        <li><strong>Emotional Empathy:</strong> Feeling what someone feels — being moved by their experience. Requires emotional openness</li>
+        <li><strong>Compassionate Empathy:</strong> Understanding + feeling + acting to help. This is the highest form and the most valuable in professional communication</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODULE 28 -->
+<div class="module" id="mod28">
+  <div class="module-header" onclick="toggleModule(this)">
+    <span class="mod-num">Module 28</span>
+    <h3>Public Speaking Mastery — Advanced Techniques</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="module-body open">
+
+    <div class="lesson">
+      <h4>The Aristotelian Legacy: Rhetoric in the Modern World</h4>
+      <div class="quote">
+        "Rhetoric is the faculty of observing in any given case the available means of persuasion."
+        <cite>— Aristotle, Rhetoric, 4th century BCE</cite>
+      </div>
+      <p>Modern public speaking draws deeply from Aristotle's framework. The enduring insight: great speaking is not a gift — it is a craft built on deliberate preparation, structural discipline, and audience awareness.</p>
+    </div>
+
+    <div class="lesson">
+      <h4>Advanced Rhetorical Devices</h4>
+      <table class="data-table">
+        <tr><th>Device</th><th>Definition</th><th>Example</th></tr>
+        <tr><td>Anaphora</td><td>Repeating a phrase at the start of successive clauses</td><td>"We will fight on the beaches, we will fight on the seas, we will fight in the hills…" (Churchill)</td></tr>
+        <tr><td>Tricolon</td><td>A series of three parallel elements</td><td>"Tell them what you'll tell them, tell them, tell them what you told them"</td></tr>
+        <tr><td>Antithesis</td><td>Contrasting two ideas in parallel structure</td><td>"Ask not what your country can do for you — ask what you can do for your country"</td></tr>
+        <tr><td>Rhetorical Question</td><td>Question asked for effect, not an answer</td><td>"How long can we afford to ignore this?"</td></tr>
+        <tr><td>Metaphor</td><td>Describing one thing as another to create vivid understanding</td><td>"Communication is a bridge — both sides must build it"</td></tr>
+        <tr><td>Rule of Three</td><td>Ideas grouped in threes are naturally memorable</td><td>"Life, liberty, and the pursuit of happiness"</td></tr>
+      </table>
+    </div>
+
+    <div class="lesson">
+      <h4>The Speaker's Continuous Improvement Cycle</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 28.1 — The Deliberate Practice Cycle for Speaking Excellence</div>
+        <div class="figure-body">
+          <div class="diagram">
+            <div class="d-box gold">Prepare<br/><small>Plan &amp; structure</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box teal">Practice<br/><small>Rehearse aloud</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box sky">Perform<br/><small>Deliver with presence</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box coral">Debrief<br/><small>Record &amp; review</small></div>
+            <div class="d-arrow">→</div>
+            <div class="d-box navy">Improve<br/><small>Apply learning</small></div>
+            <div class="d-arrow" style="transform:rotate(0deg)">↺</div>
+          </div>
+          <div class="tip" style="margin-top:.8rem"><strong>The 10,000-Hour Insight (Ericsson):</strong> Expertise comes from deliberate practice — not mere repetition, but practice that specifically targets weaknesses with immediate feedback. Record every presentation. Review with a critical eye. This single habit accelerates growth more than any other action.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>The Complete Communicator — Integration Model</h4>
+      <div class="figure">
+        <div class="figure-title">Figure 28.2 — The Master Communicator Framework</div>
+        <div class="figure-body">
+          <div class="d-grid d-grid-3">
+            <div class="d-cell gold"><h5>Foundation Layer</h5>Listening · Self-awareness · Clarity of thought · Emotional regulation</div>
+            <div class="d-cell teal"><h5>Expression Layer</h5>Verbal precision · Vocal mastery · Non-verbal alignment · Written excellence</div>
+            <div class="d-cell sky"><h5>Impact Layer</h5>Storytelling · Persuasion · Presence · Audience connection</div>
+            <div class="d-cell coral"><h5>Relationship Layer</h5>Empathy · Trust · Adaptability · Cultural intelligence</div>
+            <div class="d-cell navy"><h5>Leadership Layer</h5>Inspiring others · Navigating conflict · Driving decisions · Creating clarity</div>
+            <div class="d-cell"><h5>Mastery Layer</h5>Integrating all layers fluidly, intuitively, under any condition</div>
+          </div>
+          <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:.8rem">Mastery is not the absence of mistakes — it is the ability to recover from them without the audience noticing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h4>Final Reflection — The Communicator's Mindset</h4>
+      <div class="key-concept">
+        The greatest communicators share one quality that supersedes all techniques: they are genuinely, profoundly interested in their audience. They are not performing FOR the audience — they are communicating WITH them. They think about: "What does this person need to hear? What will help them? What will move them to act?"<br/><br/>
+        <strong>Communication is ultimately an act of service. Technique is the vehicle. Intention is the engine.</strong>
+      </div>
+      <div class="quote">
+        "The single biggest problem in communication is the illusion that it has taken place."
+        <cite>— George Bernard Shaw</cite>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div style="background:var(--navy);color:rgba(255,255,255,.6);text-align:center;padding:2rem;border-radius:12px;margin-top:2rem;font-size:12px">
+  <div style="color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:.5rem">Communication &amp; Presentation Skills — Full Training Volume</div>
+  28 Modules · 7 Sections · Comprehensive Reference Guide<br/>
+  <div style="margin-top:.8rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap">
+    <span>Section A: Foundations</span><span>Section B: Verbal</span><span>Section C: Non-Verbal</span>
+    <span>Section D: Written</span><span>Section E: Presentations</span><span>Section F: Interpersonal</span><span>Section G: Professional</span>
+  </div>
+</div>
+
+</div><!-- /content -->
+</main>
+
+<button id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+function toggleModule(header){
+  const body=header.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  header.classList.toggle('open',!isOpen);
+}
+
+// Sidebar active highlighting
+const sections=document.querySelectorAll('[id^="mod"],[id^="sec"],[id="overview"]');
+const navLinks=document.querySelectorAll('#sidebar nav a');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const active=document.querySelector('#sidebar nav a[href="#'+e.target.id+'"]');
+      if(active)active.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
